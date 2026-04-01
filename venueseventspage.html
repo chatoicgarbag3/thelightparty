@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Light Party — FFXIV FC</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #c9a84c;
+    --gold-dim: #8a6a28;
+    --gold-bright: #e8c97a;
+    --ink: #0a0806;
+    --parchment: #1a1208;
+    --ember: #b84a1a;
+    --ash: #3d3020;
+    --fog: #5e4e32;
+    --text-main: #d4bc8a;
+    --text-dim: #7a6540;
+    --text-bright: #f0ddb0;
+    --red-stamp: #8b1a1a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--ink);
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(180,120,20,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 100%, rgba(120,40,10,0.08) 0%, transparent 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    color: var(--text-main);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(8,5,2,0.96);
+    border-bottom: 1px solid var(--gold-dim);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 54px;
+    backdrop-filter: blur(8px);
+  }
+  .nav-brand {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--text-dim);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 40%, rgba(180,130,30,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 1.8rem;
+  }
+
+  .hero-crest {
+    width: 90px; height: 90px;
+    margin: 0 auto 2rem;
+    border: 1px solid var(--gold-dim);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .hero-crest::before {
+    content: '';
+    position: absolute; inset: 5px;
+    border: 1px solid rgba(180,130,30,0.3);
+    border-radius: 50%;
+  }
+  .crest-inner {
+    font-size: 32px;
+    filter: sepia(1) saturate(0.5) brightness(0.9);
+  }
+
+  h1.title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 700;
+    color: var(--gold-bright);
+    letter-spacing: 0.06em;
+    line-height: 1.05;
+    margin-bottom: 0.4rem;
+  }
+  .title-sub {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.85rem, 2vw, 1.1rem);
+    font-weight: 400;
+    color: var(--gold-dim);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+  }
+  .divider-ornament {
+    display: flex; align-items: center; gap: 1rem;
+    margin: 0 auto 2.5rem;
+    width: min(500px, 90%);
+  }
+  .divider-ornament::before, .divider-ornament::after {
+    content: ''; flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold-dim));
+  }
+  .divider-ornament::after { background: linear-gradient(to left, transparent, var(--gold-dim)); }
+  .divider-ornament span {
+    font-size: 18px; color: var(--gold-dim);
+    font-family: 'Cinzel', serif;
+  }
+
+  .hero-desc {
+    max-width: 620px;
+    font-size: 1.15rem;
+    color: var(--text-main);
+    font-style: italic;
+    line-height: 1.9;
+    margin-bottom: 3rem;
+  }
+  .hero-tags {
+    display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: center;
+    margin-bottom: 3.5rem;
+  }
+  .tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border: 1px solid var(--ash);
+    color: var(--text-dim);
+  }
+  .tag.accent { border-color: var(--gold-dim); color: var(--gold); }
+
+  .btn-row { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+  .btn {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 12px 28px;
+    text-decoration: none;
+    transition: all 0.22s;
+  }
+  .btn-primary {
+    background: var(--gold-dim);
+    color: var(--ink);
+    border: 1px solid var(--gold);
+  }
+  .btn-primary:hover { background: var(--gold); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--gold-dim);
+    border: 1px solid var(--ash);
+  }
+  .btn-ghost:hover { border-color: var(--gold-dim); color: var(--gold); }
+
+  /* ── SECTION WRAPPER ── */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 960px; margin: 0 auto; }
+
+  .section-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.5rem, 4vw, 2.4rem);
+    font-weight: 600;
+    color: var(--text-bright);
+    margin-bottom: 0.5rem;
+  }
+  .rule {
+    width: 60px; height: 1px;
+    background: var(--gold-dim);
+    margin: 1.2rem 0 2.5rem;
+  }
+
+  /* ── DOSSIER / ABOUT ── */
+  #about { background: rgba(20,13,4,0.6); border-top: 1px solid rgba(180,130,30,0.12); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  @media (max-width: 680px) { .about-grid { grid-template-columns: 1fr; } }
+
+  .dossier-card {
+    border: 1px solid var(--ash);
+    padding: 2rem;
+    position: relative;
+    background: rgba(15,10,3,0.7);
+  }
+  .dossier-card::before {
+    content: attr(data-stamp);
+    position: absolute;
+    top: 1.2rem; right: 1.2rem;
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    padding: 3px 8px;
+    border: 1px solid;
+    text-transform: uppercase;
+  }
+  .dossier-card[data-stamp="CLASSIFIED"]::before { color: var(--ember); border-color: var(--red-stamp); }
+  .dossier-card[data-stamp="OPEN FILE"]::before { color: var(--gold-dim); border-color: var(--gold-dim); }
+
+  .dossier-header {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--ash);
+  }
+  .dossier-body {
+    font-size: 1rem;
+    color: var(--text-main);
+    line-height: 1.85;
+  }
+  .dossier-body p + p { margin-top: 0.8rem; }
+
+  .info-row {
+    display: flex; gap: 0.5rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    margin-top: 0.7rem;
+  }
+  .info-row .lbl { color: var(--text-dim); min-width: 70px; }
+  .info-row .val { color: var(--gold); }
+
+  /* ── GUIDELINES ── */
+  #guidelines { border-top: 1px solid rgba(180,130,30,0.1); }
+  .guidelines-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  @media (max-width: 680px) { .guidelines-cols { grid-template-columns: 1fr; } }
+
+  .guideline-block {
+    background: rgba(15,10,3,0.5);
+    border: 1px solid var(--ash);
+    padding: 1.8rem;
+  }
+  .guideline-block + .guideline-block { border-left: 0; }
+  @media (max-width: 680px) {
+    .guideline-block + .guideline-block { border-left: 1px solid var(--ash); border-top: 0; }
+  }
+  .g-header {
+    display: flex; align-items: center; gap: 0.8rem;
+    margin-bottom: 1.4rem;
+  }
+  .g-num {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 28px;
+    color: var(--ash);
+    line-height: 1;
+    min-width: 36px;
+  }
+  .g-title {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+  }
+  .guideline-list {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.9rem;
+  }
+  .guideline-list li {
+    font-size: 0.92rem;
+    color: var(--text-main);
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.65;
+  }
+  .guideline-list li::before {
+    content: '—';
+    position: absolute; left: 0;
+    color: var(--gold-dim);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+  }
+  .redact {
+    background: var(--ash);
+    color: transparent;
+    user-select: none;
+    border-radius: 2px;
+    padding: 0 4px;
+    font-size: 0.85em;
+  }
+
+  /* ── ROSTER ── */
+  #roster { background: rgba(20,13,4,0.6); border-top: 1px solid rgba(180,130,30,0.12); }
+  .roster-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--ash);
+    border: 1px solid var(--ash);
+  }
+  .member-card {
+    background: var(--parchment);
+    padding: 1.5rem 1.6rem;
+    position: relative;
+    transition: background 0.2s;
+  }
+  .member-card:hover { background: #201508; }
+  .member-rank {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ember);
+    margin-bottom: 0.35rem;
+  }
+  .member-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    color: var(--text-bright);
+    margin-bottom: 0.2rem;
+  }
+  .member-race {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+    margin-bottom: 0.8rem;
+  }
+  .member-meta {
+    display: flex; gap: 0.5rem; flex-wrap: wrap;
+  }
+  .chip {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border: 1px solid var(--ash);
+    color: var(--text-dim);
+  }
+  .chip.role-tank { border-color: #3a5a8a; color: #6a9acc; }
+  .chip.role-dps  { border-color: #6a3a3a; color: #cc8a8a; }
+  .chip.role-heal { border-color: #3a6a3a; color: #8acc8a; }
+  .member-link {
+    position: absolute; top: 1.2rem; right: 1.4rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: var(--gold-dim);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .member-link:hover { color: var(--gold); }
+
+  /* ── FIGHT CLUB ── */
+  #fightclub { border-top: 1px solid rgba(180,130,30,0.1); }
+  .fc-layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: start; }
+  @media (max-width: 680px) { .fc-layout { grid-template-columns: 1fr; } }
+  .combat-steps { display: flex; flex-direction: column; gap: 0; margin-top: 2rem; }
+  .combat-step {
+    display: flex; gap: 1.2rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--ash);
+  }
+  .combat-step:last-child { border-bottom: none; }
+  .step-n {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 22px;
+    color: var(--ash);
+    line-height: 1; min-width: 30px;
+  }
+  .step-text { font-size: 0.93rem; color: var(--text-main); line-height: 1.7; }
+  .step-text strong { color: var(--gold-dim); font-weight: 600; font-style: normal; }
+
+  .arena-desc {
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--text-main);
+    line-height: 1.9;
+    border-left: 2px solid var(--gold-dim);
+    padding-left: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .event-badge {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border: 1px solid var(--gold-dim);
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+  .event-meta {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── RECRUITMENT ── */
+  #recruit { background: rgba(20,13,4,0.7); border-top: 1px solid rgba(180,130,30,0.12); }
+  .recruit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--ash);
+    border: 1px solid var(--ash);
+    margin-bottom: 3rem;
+  }
+  .recruit-cell {
+    background: var(--parchment);
+    padding: 1.4rem 1.5rem;
+  }
+  .rc-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 0.4rem;
+  }
+  .rc-value {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    color: var(--text-bright);
+  }
+  .rc-value.open { color: #7acc7a; }
+  .cta-row { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .cta-note {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--ash);
+    padding: 2.5rem 2rem;
+    text-align: center;
+  }
+  .footer-brand {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    color: var(--gold-dim);
+    letter-spacing: 0.2em;
+    margin-bottom: 0.5rem;
+  }
+  .footer-meta {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+  }
+  .footer-links { display: flex; gap: 2rem; justify-content: center; margin-top: 1.2rem; }
+  .footer-links a {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--text-dim);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html"><span class="nav-brand nav-links">The Light Party</span></a>
+  <ul class="nav-links">
+    <li><a href="dossirpage.html">Dossier</a></li>
+    <li><a href="conductpage.html">Code</a></li>
+    <li><a href="associatespage.html">Roster</a></li>
+    <li><a href="venueseventspage.html">Equalizer</a></li>
+    <li><a href="contractsaffiliatespage.html">Recruit</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<!-- ── DOSSIER / ABOUT ── -->
+<!-- ── GUIDELINES ── -->
+<!-- ── ROSTER ── -->
+<!-- ── FIGHT CLUB ── -->
+<section id="fightclub">
+  <div class="container">
+    <p class="section-label">// FILE 004</p>
+    <h2 class="section-title">The Equalizer</h2>
+    <div class="rule"></div>
+    <div class="fc-layout">
+      <div>
+        <div class="event-badge">Recurring Event</div> 
+		<a href="assets/image04.jpg" target="_blank">
+  <div class="event-badge">Bar Food</div>
+</a>  
+		  <a href="assets/image07.jpg" target="_blank">
+  <div class="event-badge">Drinks</div>
+</a>
+        <p class="event-meta">Every other Monday · 7 pm – 10 pm EST</p>
+        <p class="arena-desc" style="margin-top:1.5rem;">
+          Floating platforms of obsidian and marble rotate in void-space. Aetheric cores blaze between cracked stone. Beneath the ring, translucent flowers pulse violet, cyan, and gold — shivering with every blow, sending petals adrift in the currents of battle.
+          <br><br>
+          A bar and spectator seating line the outer ring. Themed drinks available.
+        </p>
+        <p class="event-meta" style="margin-top:1rem;">Simulacrum fights run on select evenings — watch the board.</p>
+      </div>
+      <div>
+        <p style="font-family:'Cinzel',serif;font-size:12px;letter-spacing:0.2em;color:var(--gold-dim);text-transform:uppercase;margin-bottom:1.2rem;"><strong>Combat Protocol — /random system</strong></p>
+<div class="combat-steps">
+          <div class="combat-step">
+            <span class="step-n">01</span>
+            <p class="step-text">Both opponents roll initiative. <strong>High roll acts first.</strong></p>
+          </div>
+          <div class="combat-step">
+            <span class="step-n">02</span>
+            <p class="step-text">Attacker describes their move via <strong>/em</strong>, then rolls the die.</p>
+          </div>
+          <div class="combat-step">
+            <span class="step-n">03</span>
+            <p class="step-text">Defender rolls. <strong>Higher roll = evade. Lower roll = struck.</strong> Ties reroll both.</p>
+          </div>
+          <div class="combat-step">
+            <span class="step-n">04</span>
+            <p class="step-text">Roles reverse. Repeat until three contests are decided.</p>
+          </div>
+          <div class="combat-step">
+            <span class="step-n">05</span>
+            <p class="step-text"><strong>First to three wins.</strong> The third hit represents incapacitation or surrender.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="container">
+  <h2 class="section-title">Book Club</h2>
+  <div class="rule"></div>
+  <div class="fc-layout">
+    <div>
+      <div class="event-badge">Recurring Event</div>
+      <p class="event-meta">Second Tuesday every month · 7 pm – 9 pm EST</p>
+      <p class="arena-desc" style="margin-top:1.5rem;">
+        Up the stairs to your right as you enter the Free Company building lies a large, newly renovated library. After the leader’s husband, Malphas, expressed a dream of hosting his own book club, K’hasumi made it happen.
+        <br><br>
+        Within a few weeks, she had a room cleared out, furniture and books ordered, contractors hired—and in no time at all, gifted him a space of his very own. Along the shelves, fellow book lovers can find fiction, non-fiction, everything from thrilling tales and romance to weighty historical tomes.
+        <br><br>
+        Of course, for those who come simply to socialize, a mini-bar awaits, stocked with wine, coffee, tea, and snacks.
+      </p>
+    <p class="event-meta" style="margin-bottom: 1rem;">
+  Book Club run on select evenings — watch the board.
+</p>
+</div>
+<div>
+		
+      <p style="font-family:'Cinzel',serif;font-size:12px;letter-spacing:0.2em;color:var(--gold-dim);text-transform:uppercase;margin-bottom:1.2rem;"><strong>OOC.</strong></p>
+  <p class="arena-desc" style="margin-top:1.5rem;">
+    This is a IC/SFW RP event that happens every other Monday in the upstairs library at 8pm EST. It usually ends around 10pm EST, but for those who wish to continue their conversations or finish their drinks and snacks are welcomed to stay longer. Even though it is a SFW RP event, there may be talk of ***Spicy*** Romance novels as a warning. But nothing should be discussed about them in graphic detail.
+    <br><br>
+    By no means do you need to be reading IRL, this is purely a social event to make friends and connections. If your character enjoys books, wants to get into reading, wants to socialize, or just simply want to learn to read in Eorzean they are more than welcome to join us.
+    </p>
+    </div>
+  </div>
+</div>
+
+<!-- ── RECRUITMENT ── -->
+<!-- ── FOOTER ── -->
+<footer>
+  <p class="footer-brand">The Light Party</p>
+  <p class="footer-meta"><strong>Crystal · Goblin · Goblet Ward 8 · Plot 42</strong></p>
+  <div class="footer-links">
+  <strong><a href="https://discord.gg/vfCGhCAeCE">Discord</a> · <a href="https://forms.gle/htUyimeg171UGHxW8">Apply</a></strong> </div>
+  <p class="footer-meta" style="margin-top:1.5rem;font-size:9px;opacity:0.4;">// all records encrypted · unauthorized access prosecuted under Ul'dahn commercial law //</p>
+</footer>
+
+</body>
+</html>
